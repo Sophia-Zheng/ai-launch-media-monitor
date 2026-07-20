@@ -1,0 +1,23 @@
+# ── Secrets & private notes ───────────────
+NOTES.md
+.env
+*.env
+*.json          # service-account keys, downloaded credentials
+!package.json   
+!package-lock.json
+
+# ── Python ─────────────────────────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# ── Enrichment run artifacts ───────────────────────────────
+enrichment/checkpoint.jsonl
+
+# ── OS / editor cruft ──────────────────────────────────────
+.DS_Store
+.vscode/
+.idea/
