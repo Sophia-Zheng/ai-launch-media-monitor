@@ -8,13 +8,15 @@ Built on **BigQuery**, **Data Studio** (formerly Looker Studio), **Python**, and
 
  Screenshots in [`dashboard screenshots/`](./dashboard%20screenshots)
 
+ **Full page-by-page analysis:** [FINDINGS.md](./FINDINGS.md)
+
 ---
 
 ## 1. Why this project
 
 Framed from the perspective of a communications insights analyst at an AI lab: track share of voice across OpenAI, Anthropic and Google DeepMind, identify critical moments, benchmark launches against baselines, classify coverage by theme and sentiment, and turn it into decision support.
 
-The **analysis window (25 May – 20 July 2026)** was chosen because it holds an unusual density of comparable, entangled events — a natural experiment for communications measurement:
+The **analysis window (25 May – 19 July 2026)** was chosen because it holds an unusual density of comparable, entangled events — a natural experiment for communications measurement:
 
 | Date | Event |
 |------|-------|
@@ -158,15 +160,17 @@ Baseline = average daily volume over the quiet fortnight **25 May – 7 Jun**, s
 
 ---
 
-## 7. Findings
+## 7. Key findings
 
 1. **The crisis out-covered the launch, and recovery nearly matched it.** Fable 5's launch peaked at 734 articles/day; the export-control suspension hit 998 (8.6× Anthropic's normal daily baseline), and the redeployment reached 835. Arc: **launch < crisis < recovery**.
 2. **Different audiences have different leaders.** OpenAI dominates news and public attention (Wikipedia pageviews ≈ 43:1 over DeepMind); on Hacker News the order **inverts** — Anthropic leads share of voice and engagement. Channel choice determines who looks dominant.
-3. **The conversation wasn't about capability.** Business/corporate and safety/government together ≈ 52 % of coverage; capability was among the smallest topics. Launches were narrated through partnership and regulation frames.
+3. **Coverage was dominated by business and regulation — even during launches.** Across the full window, business/corporate and safety/government together made up ~52% of coverage, with capability among the smallest topics. Filtering to the launch windows (Faber 5 and GPT 5.6 launch) themselves shows the same pattern: business/partnerships led (3,047 mentions) with capability fifth (603). Model performance is not what drives coverage volume; corporate and regulatory events are.
 4. **A competitor's IPO buried a launch.** OpenAI's confidential IPO filing landed the same day as Fable 5's launch and generated more than double the coverage (1,061 vs 452 articles). Launch-day SOV is hostage to rivals' unrelated news.
 5. **Attention is short — sequencing beats single moments.** Half-lives were 1–2 days almost everywhere. Sustained presence came from *sequenced* beats: OpenAI's preview→release, Anthropic's accidental launch→crisis→recovery.
 6. **Clean vs confounded launches.** Opus 4.8's isolated launch hit a **4.1× uplift** — the cleanest benchmark of a "good launch". Fable 5's 2.2× reflected a crowded news environment, not a weak launch.
 7. **Much of the volume is non-English.** Chinese-language outlets (163.com, sina, itbear, ifeng) rank among the highest-volume sources — coverage tracked only in Western media misses a large share of the conversation.
+
+*Full page-by-page analysis, with the supporting charts and the detail behind each finding, is in [FINDINGS.md](./FINDINGS.md).*
 
 ### Recommendations (as briefed to a comms lead)
 - **Pre-brief the regulation narrative** before launches — safety/government framing dominates and can eclipse product messaging; proactively-managed narratives fared better than reactive ones.
@@ -202,10 +206,10 @@ Pipeline queries totalled well under $1 through disciplined partition filtering 
 scripts/01_setup.sh              # enable APIs, create datasets + GCS bucket (US)
 sql/02_entity_dictionary.sql     # entity aliases + ambiguity/compound rules
 sql/03_gdelt_extract.sql         # MODE A backfill; MODE B is the scheduled version
-collectors/youtube.py            # + hackernews.py, wikipedia.py  (write GCS → raw)
-enrichment/classify.py           # sentiment + topic → raw.enrichment_raw
-sql/08_staging_views.sql         # normalise sources
-sql/09_mentions.sql              # unified mentions fact table
+collectors/04_hackernews.py            # + 05_youtube.py, 06_wikipedia.py  (write GCS → raw)
+sql/07_staging_views.sql         # normalise sources
+sql/08_mentions.sql              # unified mentions fact table
+enrichment/09_classify.py        # sentiment + topic → raw.enrichment_raw
 sql/10_enriched_view.sql         # join classification
 sql/11_metrics_mart.sql          # daily KPIs + event benchmarks
 ```
@@ -225,17 +229,17 @@ launch-monitor/
 ├── sql/
 │   ├── 02_entity_dictionary.sql
 │   ├── 03_gdelt_extract.sql
-│   ├── 08_staging_views.sql
-│   ├── 09_mentions.sql
+│   ├── 07_staging_views.sql
+│   ├── 08_mentions.sql
 │   ├── 10_enriched_view.sql
 │   └── 11_metrics_mart.sql
 ├── collectors/
 │   ├── common.py          # shared GCS → BigQuery load helpers
-│   ├── youtube.py
-│   ├── hackernews.py
-│   └── wikipedia.py
+│   ├── 04_hackernews.py
+│   ├── 05_youtube.py
+│   └── 06_wikipedia.py
 ├── enrichment/
-│   └── classify.py        # sentiment + topic via Gemini
+│   └── 09_classify.py        # sentiment + topic via Gemini
 ├── dashboard screenshots/
 ├── requirements.txt
 └── README.md

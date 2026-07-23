@@ -1,4 +1,4 @@
--- Step 8: staging views -- normalize every source to one common shape:
+-- Step 7: staging views -- normalize every source to one common shape:
 --   mention_id, source, published_at, day, entity_id, title, url, channel,
 --   engagement, gdelt_tone
 --

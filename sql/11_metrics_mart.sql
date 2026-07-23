@@ -4,7 +4,7 @@
 --                           sentiment, weekday-aware velocity index
 --   marts.event_benchmarks  per event x entity: baseline, peak, uplift, half-life
 --
--- Run after 09 (mentions rebuild). Sentiment columns fill in once enrichment
+-- Run after 08 (mentions rebuild). Sentiment columns fill in once enrichment
 -- has loaded -- re-run this file after classify.py completes.
 -- Baseline period: 2026-05-25..2026-06-07 (pre-Opus-4.8 spillover is minor;
 -- it is the quietest full fortnight available and includes two weekends).

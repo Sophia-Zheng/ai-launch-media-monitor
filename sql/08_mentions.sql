@@ -1,4 +1,4 @@
--- Step 9: the unified mentions fact table.
+-- Step 8: the unified mentions fact table.
 -- Grain: one row per (item, entity). Full rebuild each run -- the raw tables
 -- are tiny, so CREATE OR REPLACE costs pennies and is trivially idempotent.
 -- Re-run this after any collector run or dictionary change.
