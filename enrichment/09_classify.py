@@ -13,8 +13,6 @@ Run:  export GCP_PROJECT=your-project-id
       export GEMINI_API_KEY=your-aistudio-key     # aistudio.google.com
       python enrichment/classify.py
 
-Free-tier rate limits are handled with backoff; a full run over ~20-30k
-distinct titles takes an hour or two unattended. Interrupt any time.
 """
 
 import hashlib
@@ -30,7 +28,7 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "..", "collectors"))
 from common import PROJECT_ID, save_and_load
 
 # If this model name 404s, check https://ai.google.dev/gemini-api/docs/models
-MODEL = "gemini-flash-lite-latest"
+MODEL = "gemini-flash-lite-latest" # usin the "lite" model for cost reasons; can switch to "gemini-pro" if wanting better results; but lite model proves to be enough for this task.
 API = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 KEY = os.environ["GEMINI_API_KEY"]
 
@@ -134,7 +132,7 @@ def main() -> None:
             done = min(start + BATCH, len(titles))
             if done % 500 < BATCH:
                 print(f"  {done}/{len(titles)} classified")
-            time.sleep(1)  # stay under free-tier requests/min
+            time.sleep(1)  
 
     with open(CHECKPOINT, encoding="utf-8") as f:
         records = [json.loads(line) for line in f if line.strip()]

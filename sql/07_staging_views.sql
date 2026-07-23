@@ -7,14 +7,7 @@
 -- Wikipedia is NOT staged as mentions -- it has no per-item text; it joins
 -- the pipeline at the metrics layer as a daily attention series.
 
--- Dictionary addition first: compound Claude aliases that match alone.
--- Needed because HN/YouTube titles are terse ("Claude Code tips",
--- "Claude 5 benchmarks") and rarely contain the bare-Claude context words.
--- Same fix pattern as the Gemini recall bias (03c).
-INSERT INTO `marts.entities` VALUES
-('anthropic', 'Anthropic', 'Claude products', 'product',
-  r'(?i)claude\s+(code|opus|sonnet|haiku|fable|mythos|pro|max|\d)',
-  FALSE, NULL, CURRENT_DATE());
+-- (The Claude compound alias this view relies on lives in 02_entity_dictionary.sql.)
 
 -- ── News (GDELT) ─ already entity-matched at extract time ────────────────
 CREATE OR REPLACE VIEW `staging.stg_gdelt_mentions` AS
