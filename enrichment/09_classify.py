@@ -28,7 +28,7 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "..", "collectors"))
 from common import PROJECT_ID, save_and_load
 
 # If this model name 404s, check https://ai.google.dev/gemini-api/docs/models
-MODEL = "gemini-flash-lite-latest" # usin the "lite" model for cost reasons; can switch to "gemini-pro" if wanting better results; but lite model proves to be enough for this task.
+MODEL = "gemini-flash-lite-latest" # using the "lite" model for cost reasons; can switch to "gemini-pro" if wanting better results; but lite model proves to be enough for this task.
 API = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 KEY = os.environ["GEMINI_API_KEY"]
 

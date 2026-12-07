@@ -164,7 +164,7 @@ Baseline = average daily volume over the quiet fortnight **25 May – 7 Jun**, s
 
 1. **The crisis out-covered the launch, and recovery nearly matched it.** Fable 5's launch peaked at 734 articles/day; the export-control suspension hit 998 (8.6× Anthropic's normal daily baseline), and the redeployment reached 835. Arc: **launch < crisis < recovery**.
 2. **Different audiences have different leaders.** OpenAI dominates news and public attention (Wikipedia pageviews ≈ 43:1 over DeepMind); on Hacker News the order **inverts** — Anthropic leads share of voice and engagement. Channel choice determines who looks dominant.
-3. **Coverage was dominated by business and regulation — even during launches.** Across the full window, business/corporate and safety/government together made up ~52% of coverage, with capability among the smallest topics. Filtering to the launch windows (Faber 5 and GPT 5.6 launch) themselves shows the same pattern: business/partnerships led (3,047 mentions) with capability fifth (603). Model performance is not what drives coverage volume; corporate and regulatory events are.
+3. **Coverage was dominated by business and regulation — even during launches.** Across the full window, business/corporate and safety/government together made up ~52% of coverage, with capability among the smallest topics. Filtering to the launch windows (Fable 5 and GPT-5.6 launches) themselves shows the same pattern: business/partnerships led (3,047 mentions) with capability fifth (603). Model performance is not what drives coverage volume; corporate and regulatory events are.
 4. **A competitor's IPO buried a launch.** OpenAI's confidential IPO filing landed the same day as Fable 5's launch and generated more than double the coverage (1,061 vs 452 articles). Launch-day SOV is hostage to rivals' unrelated news.
 5. **Attention is short — sequencing beats single moments.** Half-lives were 1–2 days almost everywhere. Sustained presence came from *sequenced* beats: OpenAI's preview→release, Anthropic's accidental launch→crisis→recovery.
 6. **Clean vs confounded launches.** Opus 4.8's isolated launch hit a **4.1× uplift** — the cleanest benchmark of a "good launch". Fable 5's 2.2× reflected a crowded news environment, not a weak launch.
@@ -172,7 +172,7 @@ Baseline = average daily volume over the quiet fortnight **25 May – 7 Jun**, s
 
 *Full page-by-page analysis, with the supporting charts and the detail behind each finding, is in [FINDINGS.md](./FINDINGS.md).*
 
-### Recommendations (as briefed to a comms lead)
+### Recommendations (written for a comms lead)
 - **Pre-brief the regulation narrative** before launches — safety/government framing dominates and can eclipse product messaging; proactively-managed narratives fared better than reactive ones.
 - **Invest in the developer community as contested ground** — the one channel where the SOV leader differs from mass media; winnable and differentiating.
 - **Sequence launch moments and pre-produce video** — given 1–2 day half-lives and video's multi-day lag, plan tease → launch → follow-up with assets ready at launch.

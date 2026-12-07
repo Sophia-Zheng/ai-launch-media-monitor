@@ -2,7 +2,8 @@
 NOTES.md
 .env
 *.env
-*.json          # service-account keys, downloaded credentials
+# service-account keys, downloaded credentials
+*.json
 !package.json   
 !package-lock.json
 
